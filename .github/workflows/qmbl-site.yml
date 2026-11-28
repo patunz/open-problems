@@ -1,0 +1,35 @@
+# Start qmbl.org's build (QMBL's pages workflow) when a pull request here opens, closes or changes
+# its labels. The arena on qmbl.org lists the open pull requests that add a submission, with their
+# step from the maintainers' labels ("in review", "measuring"), as they are at build time
+# (QMBL's scripts/arena.mjs); QMBL's hourly schedule alone is often hours late.
+#
+# pull_request_target runs this repository's copy of the workflow, with its secrets, also for pull
+# requests from forks. That is safe only because the job never checks out or runs anything from the
+# pull request: it makes one API call. Keep it that way.
+#
+# QMBL_DISPATCH_TOKEN is a fine-grained token that can only run Actions on QMBL's repository
+# (Actions: read and write; it cannot push or edit files). The call failing, an expired token
+# included, fails this run: an arena left behind shows here as a red run.
+name: qmbl-site
+
+on:
+  pull_request_target:
+    types: [opened, reopened, closed, labeled, unlabeled]
+
+permissions: {}
+
+jobs:
+  dispatch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Start QMBL's pages workflow
+        env:
+          TOKEN: ${{ secrets.QMBL_DISPATCH_TOKEN }}
+        run: |
+          if [ -z "$TOKEN" ]; then echo "::error::the secret QMBL_DISPATCH_TOKEN is not set"; exit 1; fi
+          curl --fail-with-body -sS -X POST \
+            -H "Accept: application/vnd.github+json" \
+            -H "Authorization: Bearer $TOKEN" \
+            -H "X-GitHub-Api-Version: 2022-11-28" \
+            -d '{"ref":"main"}' \
+            https://api.github.com/repos/quantum-many-body-leaderboard/quantum-many-body-leaderboard/actions/workflows/pages.yml/dispatches
