@@ -128,6 +128,7 @@ The verifier can measure 764 of them today.
 | square 8x8, J2 = 0.48 | best extrapolated | -0.5034(4) | cluster update (TPS) [Wang et al. (2011)](https://doi.org/10.48550/arxiv.1112.3331) |  |
 | square 8x8, J2 = 0.5 | best variational | **-0.498963(2)** | VMC (RBM + PP) [Wu et al. (2024)](https://doi.org/10.1126/science.adg9774) | *uses [mVMC](https://github.com/issp-center-dev/mVMC)* |
 |  | best extrapolated | -0.4992(1) | DMRG [Gong et al. (2013)](https://doi.org/10.48550/arxiv.1311.5962) |  |
+|  | best approximate | -0.4879 &#9675; | vDBF eps=4e-4, n_rots=50 [Shrikhande et al. (2026)](https://doi.org/10.1103/kq3v-whcq) |  |
 | square 8x8, J2 = 0.52 | best extrapolated | -0.4941(1) | cluster update (TPS) [Wang et al. (2011)](https://doi.org/10.48550/arxiv.1112.3331) |  |
 | square 8x8, J2 = 0.55 | best variational | **-0.488820(2)** | VMC (RBM + PP) [Nomura & Imada (2021)](https://doi.org/10.1103/physrevx.11.031034) | *uses [mVMC](https://github.com/issp-center-dev/mVMC)* |
 |  | best extrapolated | -0.4891(1) | DMRG [Gong et al. (2013)](https://doi.org/10.48550/arxiv.1311.5962) |  |
@@ -366,6 +367,7 @@ The verifier can measure 764 of them today.
 | square 8x8, U = 4, n = 0.875 | best variational | **-1.01391(8)** | VAFQMC [Levy et al. (2023)](https://doi.org/10.48550/arxiv.2308.08594) |  |
 |  | best projected | -1.01923(6) | CP-AFQMC [Levy et al. (2023)](https://doi.org/10.48550/arxiv.2308.08594) |  |
 |  | best extrapolated | -1.013027(3) | vDBF eps=4e-4, zero-variance extrapolation [Shrikhande et al. (2026)](https://doi.org/10.1103/kq3v-whcq) |  |
+|  | best approximate | -0.98445 &#9675; | vDBF eps=1e-3, n_rots=50 [Shrikhande et al. (2026)](https://doi.org/10.1103/kq3v-whcq) |  |
 | square 8x8, U = 8, n = 0.875 | best variational | **-0.7532** &#9675; | VMC (transformer BF) [Gu et al. (2026)](https://doi.org/10.1038/s41467-026-74028-6) | [bytedance/laqx](https://github.com/bytedance/laqx) |
 |  | best projected | -0.7616(1) | CP-AFQMC [Levy et al. (2023)](https://doi.org/10.48550/arxiv.2308.08594) |  |
 | square 8x8, U = 8, n = 0.875, t12 (t2 = -0.2) | best variational | **-0.75058(1)** | VMC (transformer BF) [Viteritti et al. (2026)](https://doi.org/10.48550/arxiv.2604.21978) |  |
@@ -566,7 +568,7 @@ The verifier can measure 764 of them today.
 | square 11x11, open, h = 2.8 | best variational | **-2.99099** &#9675; | full update (PEPS) [Lubasch et al. (2014)](https://doi.org/10.1103/physrevb.90.064425) |  |
 | square 11x11, open, h = 2.9 | best variational | **-3.08073** &#9675; | full update (PEPS) [Lubasch et al. (2014)](https://doi.org/10.1103/physrevb.90.064425) |  |
 | square 11x11, open, h = 3 | best variational | **-3.1721** &#9675; | full update (PEPS) [Lubasch et al. (2014)](https://doi.org/10.1103/physrevb.90.064425) |  |
-|  | best projected | -3.17212 &#9675; | cp-AFQMC-re-anchoring (rank-4 tensor-train... [Yu et al. (2024)](https://doi.org/10.48550/arxiv.2411.07194) |  |
+|  | best projected | -3.17212(4) | cp-AFQMC-re-anchoring (rank-4 tensor-train... [Yu et al. (2024)](https://doi.org/10.48550/arxiv.2411.07194) |  |
 | square 11x11, open, h = 3.1 | best variational | **-3.26457** &#9675; | full update (PEPS) [Lubasch et al. (2014)](https://doi.org/10.1103/physrevb.90.064425) |  |
 | square 11x11, open, h = 3.2 | best variational | **-3.35785** &#9675; | full update (PEPS) [Lubasch et al. (2014)](https://doi.org/10.1103/physrevb.90.064425) |  |
 | square 11x11, open, h = 3.5 | best variational | **-3.64116** &#9675; | full update (PEPS) [Lubasch et al. (2014)](https://doi.org/10.1103/physrevb.90.064425) |  |
@@ -964,7 +966,7 @@ The verifier can measure 764 of them today.
 |  | best approximate | -0.0104603 &#9675; | rxmCCD [Shepherd et al. (2014)](https://doi.org/10.1063/1.4867783) |  |
 | sc cell, N = 14, rs = 15, unpolarized | best variational | **-0.0408619(1)** | VMC (FermiNet) [Liu et al. (2026)](https://doi.org/10.48550/arxiv.2604.15888) |  |
 |  | best approximate | -0.0580244 &#9675; | rxmCCD [Shepherd et al. (2014)](https://doi.org/10.1063/1.4867783) |  |
-| sc cell, N = 14, rs = 2, unpolarized | best variational | **-0.033665(1)** | FermiNet (ndet=16) [Liu et al. (2026)](https://doi.org/10.48550/arxiv.2604.15888) |  |
+| sc cell, N = 14, rs = 2, unpolarized | best variational | **-0.0084275(7)** | VMC (FermiNet) [Cassella et al. (2023)](https://doi.org/10.1103/physrevlett.130.036401) |  |
 |  | best projected | -0.00853(6) | ph-AFQMC (RHF) [Lee et al. (2019)](https://doi.org/10.1063/1.5109572) |  |
 |  | best extrapolated | -0.00873(3) | FCIQMC [Shepherd et al. (2012)](https://doi.org/10.1063/1.4720076) |  |
 |  | best approximate | -0.0478896 &#9675; | rxmCCD [Shepherd et al. (2014)](https://doi.org/10.1063/1.4867783) |  |
