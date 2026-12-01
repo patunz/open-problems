@@ -9,7 +9,7 @@
   "properties": {
     "system": {"type": "string", "minLength": 2, "description": "The method or AI system the entry evaluates. One live entry per system and instance: a new entry of the same system replaces the old one."},
     "team": {"type": "string", "minLength": 2, "description": "Who made the entry: names or group."},
-    "contact": {"type": "string", "pattern": "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$", "description": "An email address for questions about the entry."},
+    "contact": {"type": "string", "pattern": "^([^@\\s]+@[^@\\s]+\\.[^@\\s]+|https://github\\.com/[A-Za-z0-9-]+/?)$", "description": "An email address or a GitHub profile link (https://github.com/<user>) for questions about the entry."},
     "ai_involvement": {"type": "string", "enum": ["ai", "human+ai", "human"], "description": "ai: an AI system did the work end to end. human+ai: people and AI systems both did substantial parts. human: no AI system beyond ordinary tools."},
     "ai_model": {"type": ["string", "null"], "minLength": 2, "description": "The AI model or models that did the work, by the name and version their maker gives. Required when ai_involvement is ai or human+ai; null or left out for human."},
     "harness": {"type": ["string", "null"], "minLength": 2, "description": "What ran the AI model: an agent harness such as Claude Code or Codex CLI, or the team's own scripts. Required when ai_involvement is ai or human+ai; null or left out for human."},

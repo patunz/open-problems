@@ -11,6 +11,7 @@
 # requirements-torch/-julia/-mps.txt for those states) on a card picked by the host's own policy;
 # the script never chooses a GPU. The QMBL instance file comes from a current QMBL checkout, so
 # the energy to beat is the live one. Seeds are drawn here, not taken from the entry.
+# The host needs bash, git, curl, sha256sum and the verifier's python, not node.
 set -euo pipefail
 entry=$1; inst=$2; work=$3; hours=${4:-4}
 here=$(cd "$(dirname "$0")/.." && pwd)
@@ -19,12 +20,44 @@ verifier=${VERIFIER:-$here/../verifier}
 verifier=$(cd "$verifier" && pwd)
 meta="$entry/metadata.yaml"
 [[ -f $meta ]] || { echo "no $meta" >&2; exit 2; }
-field() { node --input-type=module -e "
-import { parseYaml } from '$here/scripts/validate.mjs';
-import fs from 'node:fs';
-const m = parseYaml(fs.readFileSync('$meta', 'utf8'));
-const v = '$1'.split('.').reduce((o, k) => o?.[k], m);
-console.log(v ?? '');"; }
+# One field of metadata.yaml, read in python so the GPU host needs no node. CI has already checked
+# the file with scripts/validate.mjs, so this reads the same plain subset: key: value, blocks
+# indented by two spaces, # comments, quoted or plain scalars. A null or missing field prints "".
+field() { python - "$meta" "$1" <<'PY'
+import json, re, sys
+def strip(line):
+    q = None; i = 0
+    while i < len(line):
+        c = line[i]
+        if q:
+            if c == "\\" and q == '"': i += 1
+            elif c == q: q = None
+        elif c in "\"'": q = c
+        elif c == "#" and (i == 0 or line[i - 1].isspace()): return line[:i]
+        i += 1
+    return line
+def scalar(s):
+    s = s.strip()
+    if s in ("", "~", "null"): return None
+    if s.startswith('"'): return json.loads(s)
+    if s.startswith("'"): return s[1:-1].replace("''", "'")
+    return s
+root = {}; stack = [(-1, root)]
+for raw in open(sys.argv[1], encoding="utf-8").read().splitlines():
+    line = strip(raw).rstrip()
+    if not line.strip(): continue
+    indent = len(line) - len(line.lstrip(" "))
+    m = re.match(r"([A-Za-z_][A-Za-z0-9_]*):(?:\s+(.*))?$", line[indent:])
+    if not m: sys.exit(f"metadata.yaml: expected key: value in {raw!r}")
+    while stack[-1][0] >= indent: stack.pop()
+    if (m.group(2) or "").strip() == "":
+        stack[-1][1][m.group(1)] = {}; stack.append((indent, stack[-1][1][m.group(1)]))
+    else: stack[-1][1][m.group(1)] = scalar(m.group(2))
+v = root
+for k in sys.argv[2].split("."): v = v.get(k) if isinstance(v, dict) else None
+print("" if v is None or v == {} else v)
+PY
+}
 
 framework=$(field state.framework); entry_point=$(field state.entry_point); build=$(field state.build)
 kernel=$(field state.kernel); code_url=$(field state.code_url)
