@@ -77,6 +77,15 @@ test("every launch target is still an instance of QMBL", { skip: !fs.existsSync(
   assert.deepEqual(launch.filter(id => !ids.known.has(id)), []);
 });
 
+test("contact is an email address or a GitHub profile link", () => {
+  for (const c of ["someone@example.org", "https://github.com/someone"]) {
+    const root = repo(); entry(root, DIR, TEMPLATE.replace('contact: "someone@example.org"', `contact: "${c}"`));
+    assert.deepEqual(run(root).errors, [], c);
+  }
+  const root = repo(); entry(root, DIR, TEMPLATE.replace('contact: "someone@example.org"', 'contact: "ask the team"'));
+  assert.match(run(root).errors.join("\n"), /contact: "ask the team" does not match/);
+});
+
 test("an error bar is asked for, not required", () => {
   const bare = TEMPLATE.split("\n").filter(l => !/^(sigma_per_site|sigma_method|samples):/.test(l)).join("\n");
   const root = repo(); entry(root, DIR, bare);

@@ -3,7 +3,7 @@
 # Plain YAML only: key: value, nested blocks indented by two spaces, # comments.
 system: "Example ViT"              # the method or AI system; one live entry per system and instance
 team: "Example Lab"
-contact: "someone@example.org"
+contact: "someone@example.org"     # an email address or https://github.com/<user>
 ai_involvement: "human+ai"         # ai | human+ai | human
 ai_model: "Example Model 2"        # with ai or human+ai: the AI model(s), name and version as their maker gives
 harness: "Example Agent CLI"       # with ai or human+ai: the agent harness (e.g. Claude Code, Codex CLI) or your own scripts
