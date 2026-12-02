@@ -113,7 +113,7 @@ The verifier can measure 777 of them today.
 | chain, 100 sites, J2 = 0.1 | best variational | **-0.4254174** &#9675; | VMC (ViT) [Rende et al. (2024)](https://doi.org/10.1103/physrevresearch.6.043280) |  |
 | chain, 100 sites, J2 = 0.2 | best variational | **-0.408573** &#9675; | DMRG [Rende et al. (2024)](https://doi.org/10.1103/physrevresearch.6.043280) |  |
 | chain, 100 sites, J2 = 0.3 | best variational | **-0.3931267** &#9675; | DMRG [Rende et al. (2024)](https://doi.org/10.1103/physrevresearch.6.043280) |  |
-| chain, 100 sites, J2 = 0.4 | best variational | **-0.3803874** &#9675; | DMRG [Rende et al. (2024)](https://doi.org/10.1103/physrevresearch.6.043280) |  |
+| chain, 100 sites, J2 = 0.4 | best variational | **-0.3803882** &#9675; | DMRG [Viteritti et al. (2023)](https://doi.org/10.1103/physrevlett.130.236401) |  |
 | chain, 100 sites, J2 = 0.6 | best variational | **-0.3808041** &#9675; | DMRG [Rende et al. (2024)](https://doi.org/10.1103/physrevresearch.6.043280) |  |
 | honeycomb 7x7 (98 sites), J2 = 0.2 | best variational | **-0.4538(4)** | VMC (LCN) [Fu et al. (2022)](https://doi.org/10.48550/arxiv.2206.07370) |  |
 | square 8x8, open, J2 = 0.2 | best variational | **-0.55922(1)** | VMC (ANTN) [Chen et al. (2023)](https://doi.org/10.52202/075280-0022) |  |
